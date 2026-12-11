@@ -1,4 +1,7 @@
-﻿namespace MoviesAPI.Controllers.DTOS
+﻿using AllTrailsAPI.DTOs;
+using System.Text.Json.Serialization;
+
+namespace MoviesAPI.Controllers.DTOS
 {
     public class Movies
     {
@@ -19,10 +22,10 @@
 
         public int CatgeroyID { get; set; }
 
-        public int Catgeroy { get; set; } = null!;
+        public int Catgeroy { get; set; }
 
-
-
-
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<Review> Reviews { get; set; } = null!;
+       
     }
 }

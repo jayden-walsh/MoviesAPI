@@ -28,4 +28,6 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+app.UseCors("http://localhost:8080");
+
 app.Run();

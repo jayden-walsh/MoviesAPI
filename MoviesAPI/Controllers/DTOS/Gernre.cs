@@ -1,6 +1,6 @@
 ﻿namespace MoviesAPI.Controllers.DTOS
 {
-    public class Gernre
+    public class catlogs
     {
         public int Id { get; set; }
 

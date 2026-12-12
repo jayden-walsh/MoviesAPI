@@ -44,7 +44,7 @@ namespace MovieAPI.Controllers
 
         // GET /api/trails/{id}
       
-
+        //
 
         /*
          SELECT t.*, c.*, r.*, u.*

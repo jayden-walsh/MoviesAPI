@@ -11,7 +11,7 @@
         public string Rating { get; set; }
 
 
-
+        public catlogs? catlogs { get; set; }
 
     }
 }

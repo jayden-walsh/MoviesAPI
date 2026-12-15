@@ -1,37 +1,42 @@
-﻿using AllTrailsAPI.DTOs;
-using Dapper;
+﻿using Dapper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using MoviesAPI.Controllers.DTOS;
+using System.Data;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
+using MoviesAPI.Controllers.DTOS;
+using System.Data;
 
+namespace MoviesAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class MovieApi : ControllerBase
+    public class MoviesController : ControllerBase
     {
         private readonly IDbConnection _db;
 
-        // Constructor
-        public MovieApi(IDbConnection db)
+        public MoviesController(IDbConnection db)
         {
             _db = db;
         }
 
-        // GET /api/trails
+        // GET /api/movies
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Movie>>> GetAllMovies()
         {
-            var sql = @"SELECT m.*, c.*
+            const string sql = @"
+                SELECT m.*, c.*
                 FROM Movie m
-                INNER JOIN catlog c ON m.CatlogsId = c.Id";
-
+                INNER JOIN catlogs c ON m.catlogsId = m.ID";
+            var movies = await _db.QueryAsync<Movie, catlogs, Movie>(
+        sql,
+        (movie, catlogs) =>
         {
-
-            return Ok(Movie);
-        }
-
-
-
-                return Ok (movies);
+            movie.catlogs = catlogs;
+            return movie;
+        },
+        splitOn: "catlogsId");
+            return Ok(movies);
         }
     }
 }

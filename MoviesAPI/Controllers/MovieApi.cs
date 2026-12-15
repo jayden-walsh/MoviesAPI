@@ -24,10 +24,9 @@ namespace MoviesAPI.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Movie>>> GetAllMovies()
         {
-            const string sql = @"
-                SELECT m.*, c.*
-                FROM Movie m
-                INNER JOIN catlogs c ON m.catlogsId = m.ID";
+            const string sql = @"SELECT m.*, c.*
+                        FROM Movie m
+                        INNER JOIN catlogs c ON c.catlogId = m.ID";
             var movies = await _db.QueryAsync<Movie, catlogs, Movie>(
         sql,
         (movie, catlogs) =>
@@ -35,7 +34,7 @@ namespace MoviesAPI.Controllers
             movie.catlogs = catlogs;
             return movie;
         },
-        splitOn: "catlogsId");
+        splitOn: "catlogId");
             return Ok(movies);
         }
     }

@@ -10,7 +10,9 @@
 
         public string Rating { get; set; }
 
+        public string Description { get; set;  }
 
+        public string ImageUrl { get; set; }
         public catlogs? catlogs { get; set; }
 
     }
